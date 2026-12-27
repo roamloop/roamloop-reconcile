@@ -1,0 +1,10 @@
+{
+  "schema": "reconcile/v0",
+  "case": "ambiguous-charge",
+  "fixture": "order",
+  "actions": [
+    {"type":"external","op":"refund","id":"prior-2","amount":500,"parent":"OTHER"},
+    {"type":"intent","id":"req-1","version":1,"op":"refund","refund_to":900},
+    {"type":"tick","repeat":3}
+  ]
+}

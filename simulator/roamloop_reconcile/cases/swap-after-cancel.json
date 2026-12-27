@@ -1,0 +1,12 @@
+{
+  "schema": "reconcile/v0",
+  "case": "swap-after-cancel",
+  "fixture": "calendar",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"cancel"},
+    {"type":"tick"},
+    {"type":"intent","id":"req-2","version":2,"op":"move","slot":"Thu"},
+    {"type":"tick","repeat":6},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

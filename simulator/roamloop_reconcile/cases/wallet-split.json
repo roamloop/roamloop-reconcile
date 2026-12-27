@@ -1,0 +1,17 @@
+{
+  "schema": "reconcile/v0",
+  "case": "wallet-split",
+  "fixture": "order",
+  "actions": [
+    {"type":"external","op":"refund","id":"r1","amount":1200,"status":"pending"},
+    {"type":"external","op":"rotate"},
+    {"type":"intent","id":"req-1","version":1,"op":"refund","refund_to":2000},
+    {"type":"tick","repeat":2},
+    {"type":"external","op":"settle","id":"r1","status":"success"},
+    {"type":"fault","target":"payment.refund","mode":"lost_ack"},
+    {"type":"tick"},
+    {"type":"switch","client":"desk2"},
+    {"type":"external","op":"rotate"},
+    {"type":"tick","repeat":6}
+  ]
+}

@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!requirements-ingress.txt
+!NOTICE
+!LICENSE
+!roamloop_http/
+roamloop_http/**
+!roamloop_http/*.py

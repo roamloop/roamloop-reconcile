@@ -1,0 +1,7 @@
+RoamLoop Reconcile
+Copyright 2026 RoamLoop contributors
+
+This distribution contains a local simulation and synthetic fixtures.
+References to providers identify the public interfaces studied. No provider
+integration, endorsement or production access is included.
+Optional SDKs are separately installed and retain their own licenses.

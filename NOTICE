@@ -1,0 +1,7 @@
+RoamLoop Reconcile
+Copyright 2026 RoamLoop contributors
+
+This source release includes a shipment readback service, a local simulator
+and synthetic training exercises. Provider names identify the interfaces
+studied. Optional SDKs and the container base image are distributed separately.
+See the NOTICE files in service, simulator and training for component scope.

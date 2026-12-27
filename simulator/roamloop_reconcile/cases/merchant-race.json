@@ -1,0 +1,15 @@
+{
+  "schema": "reconcile/v0",
+  "case": "merchant-race",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"ship"},
+    {"type":"prepare"},
+    {"type":"checkpoint","name":"before"},
+    {"type":"external","op":"merchant_cancel"},
+    {"type":"checkpoint","name":"changed"},
+    {"type":"commit"},
+    {"type":"tick","repeat":4},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

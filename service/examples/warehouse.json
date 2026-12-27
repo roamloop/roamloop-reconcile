@@ -1,0 +1,52 @@
+{
+  "id": 9001,
+  "channel": {
+    "id": 71
+  },
+  "status": "Cancelled",
+  "shipments": [
+    {
+      "id": 11,
+      "order_id": 9001,
+      "last_update_at": "2026-07-02T15:12:00Z",
+      "status": "Cancelled",
+      "products": [
+        {
+          "id": 401,
+          "inventory_items": [
+            {
+              "id": 411,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "order_id": 9001,
+      "last_update_at": "2026-07-02T15:12:00Z",
+      "status": "Cancelled",
+      "products": [
+        {
+          "id": 401,
+          "inventory_items": [
+            {
+              "id": 411,
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "id": 402,
+          "inventory_items": [
+            {
+              "id": 412,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

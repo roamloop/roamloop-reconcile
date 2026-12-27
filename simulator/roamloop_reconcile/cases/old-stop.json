@@ -1,0 +1,12 @@
+{
+  "schema": "reconcile/v0",
+  "case": "old-stop",
+  "fixture": {"kind":"order","wms_reply":"hold"},
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"cancel"},
+    {"type":"tick"},
+    {"type":"intent","id":"req-2","version":2,"op":"refund","refund_to":1200},
+    {"type":"tick","repeat":7},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

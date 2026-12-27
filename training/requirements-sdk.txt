@@ -1,0 +1,3 @@
+# Training environment only. The simulator needs only its standard-library core.
+openenv==1.2.0
+verifiers==0.5.2

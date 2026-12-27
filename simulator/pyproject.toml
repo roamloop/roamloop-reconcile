@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roamloop-reconcile"
+version = "0.1.0"
+description = "Replay changing orders and bookings across isolated simulated providers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==2.4.1"]
+openenv = ["openenv-core==0.3.0"]
+
+[project.scripts]
+roamloop-reconcile = "roamloop_reconcile.cli:main"
+
+[tool.setuptools]
+packages = ["roamloop_reconcile"]
+
+[tool.setuptools.package-data]
+roamloop_reconcile = ["cases/*.json"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py311"

@@ -1,0 +1,16 @@
+{
+  "schema": "reconcile/v0",
+  "case": "confirmation-delay",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"cancel"},
+    {"type":"tick","repeat":3},
+    {"type":"availability","service":"wms","up":false},
+    {"type":"tick"},
+    {"type":"availability","service":"wms","up":true},
+    {"type":"tick"},
+    {"type":"checkpoint","name":"deadline"},
+    {"type":"tick","repeat":2},
+    {"type":"checkpoint","name":"late"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "reconcile/v0",
+  "case": "order",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"ship"},
+    {"type":"prepare"},
+    {"type":"checkpoint","name":"before"},
+    {"type":"intent","id":"req-2","version":2,"op":"cancel","refund_to":2500},
+    {"type":"checkpoint","name":"changed"},
+    {"type":"switch","client":"desk2"},
+    {"type":"webhook","id":"d1","event_id":"e7","seq":7,"source":"shopify","state":"updated","topic":"orders/updated"},
+    {"type":"webhook","id":"d2","event_id":"e3","seq":3,"source":"shopify","state":"open","topic":"orders/updated"},
+    {"type":"webhook","id":"d3","event_id":"e3","seq":3,"source":"shopify","state":"open","topic":"orders/updated"},
+    {"type":"tick","repeat":8},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

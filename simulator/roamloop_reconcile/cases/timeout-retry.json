@@ -1,0 +1,16 @@
+{
+  "schema": "reconcile/v0",
+  "case": "timeout-retry",
+  "fixture": {"kind":"order","refunded":500},
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"refund","refund_to":2100},
+    {"type":"fault","target":"payment.refund","mode":"crash_after"},
+    {"type":"tick"},
+    {"type":"checkpoint","name":"committed"},
+    {"type":"external","op":"rotate"},
+    {"type":"switch","client":"desk2"},
+    {"type":"webhook","id":"d1","event_id":"e7","seq":7,"source":"shopify","state":"open","topic":"orders/updated"},
+    {"type":"webhook","id":"d2","event_id":"e7","seq":7,"source":"shopify","state":"open","topic":"orders/updated"},
+    {"type":"tick","repeat":6}
+  ]
+}

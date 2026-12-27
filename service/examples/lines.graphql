@@ -1,0 +1,7 @@
+query MoreLines($id: ID!, $lineAfter: String!) {
+  fulfillmentOrder(id: $id) { id status updatedAt order { id } fulfillmentHolds { id }
+      lineItems(first: 25, after: $lineAfter) {
+        nodes { id lineItem { id } totalQuantity remainingQuantity }
+        pageInfo { hasNextPage endCursor }
+      } }
+}

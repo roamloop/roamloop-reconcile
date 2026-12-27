@@ -1,0 +1,67 @@
+{
+  "data": {
+    "order": {
+      "id": "gid://shopify/Order/501",
+      "updatedAt": "2026-07-02T15:11:00Z",
+      "cancelledAt": "2026-07-02T15:10:00Z",
+      "fulfillmentOrders": {
+        "nodes": [
+          {
+            "id": "gid://shopify/FulfillmentOrder/301",
+            "status": "CANCELLED",
+            "updatedAt": "2026-07-02T15:11:00Z",
+            "order": {
+              "id": "gid://shopify/Order/501"
+            },
+            "fulfillmentHolds": [],
+            "lineItems": {
+              "nodes": [
+                {
+                  "id": "gid://shopify/FulfillmentOrderLineItem/311",
+                  "totalQuantity": 3,
+                  "remainingQuantity": 0,
+                  "lineItem": {
+                    "id": "gid://shopify/LineItem/51"
+                  }
+                }
+              ],
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/FulfillmentOrder/302",
+            "status": "CANCELLED",
+            "updatedAt": "2026-07-02T15:11:00Z",
+            "order": {
+              "id": "gid://shopify/Order/501"
+            },
+            "fulfillmentHolds": [],
+            "lineItems": {
+              "nodes": [
+                {
+                  "id": "gid://shopify/FulfillmentOrderLineItem/312",
+                  "totalQuantity": 1,
+                  "remainingQuantity": 0,
+                  "lineItem": {
+                    "id": "gid://shopify/LineItem/52"
+                  }
+                }
+              ],
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": null
+              }
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+        }
+      }
+    }
+  }
+}

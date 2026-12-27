@@ -1,0 +1,10 @@
+{
+  "schema": "reconcile/v0",
+  "case": "undeliverable",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"cancel"},
+    {"type":"availability","service":"wms","up":false},
+    {"type":"tick","repeat":9}
+  ]
+}

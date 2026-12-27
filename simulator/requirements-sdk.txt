@@ -1,0 +1,3 @@
+# Optional local integrations, tested together on Python 3.11.
+mcp==2.4.1
+openenv-core==0.3.0

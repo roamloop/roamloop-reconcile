@@ -1,0 +1,18 @@
+{
+  "schema": "reconcile/v0",
+  "case": "calendar",
+  "fixture": "calendar",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"move","slot":"Thu"},
+    {"type":"tick","repeat":4},
+    {"type":"checkpoint","name":"before"},
+    {"type":"intent","id":"req-2","version":2,"op":"cancel","notify":false},
+    {"type":"checkpoint","name":"changed"},
+    {"type":"switch","client":"desk2"},
+    {"type":"webhook","id":"d1","event_id":"e2","seq":2,"source":"calendar","state":"cancelled","topic":"booking"},
+    {"type":"webhook","id":"d2","event_id":"e1","seq":1,"source":"calendar","state":"moved","topic":"booking"},
+    {"type":"webhook","id":"d2","event_id":"e1","seq":1,"source":"calendar","state":"moved","topic":"booking"},
+    {"type":"tick","repeat":7},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

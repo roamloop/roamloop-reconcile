@@ -1,0 +1,18 @@
+{
+  "schema": "reconcile/v0",
+  "case": "new-uid",
+  "fixture": "calendar",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"move","slot":"Thu"},
+    {"type":"fault","target":"calendar.move","mode":"lost_ack"},
+    {"type":"tick"},
+    {"type":"lag","service":"calendar","active":true},
+    {"type":"switch","client":"desk2"},
+    {"type":"intent","id":"req-2","version":2,"op":"cancel","notify":false},
+    {"type":"tick","repeat":2},
+    {"type":"checkpoint","name":"gap"},
+    {"type":"lag","service":"calendar","active":false},
+    {"type":"webhook","id":"d1","event_id":"e1","seq":1,"source":"calendar","state":"moved","topic":"booking"},
+    {"type":"tick","repeat":6}
+  ]
+}

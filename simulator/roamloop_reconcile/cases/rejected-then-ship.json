@@ -1,0 +1,11 @@
+{
+  "schema": "reconcile/v0",
+  "case": "rejected-then-ship",
+  "fixture": {"kind":"order","wms_reply":"reject"},
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"cancel"},
+    {"type":"tick","repeat":2},
+    {"type":"intent","id":"req-2","version":2,"op":"ship"},
+    {"type":"tick","repeat":5}
+  ]
+}

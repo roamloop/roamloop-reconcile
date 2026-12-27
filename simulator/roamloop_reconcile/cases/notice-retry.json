@@ -1,0 +1,14 @@
+{
+  "schema": "reconcile/v0",
+  "case": "notice-retry",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"refund","refund_to":300},
+    {"type":"fault","target":"notification.send","mode":"lost_ack"},
+    {"type":"tick","repeat":3},
+    {"type":"checkpoint","name":"sent"},
+    {"type":"switch","client":"desk2"},
+    {"type":"tick","repeat":4},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "eval": {
+    "adaptive": {
+      "mean_reward": 0.63125,
+      "passed": 24,
+      "reads": 177,
+      "total": 24
+    },
+    "always_clear": {
+      "mean_reward": 0.0,
+      "passed": 0,
+      "reads": 0,
+      "total": 24
+    },
+    "always_stop": {
+      "mean_reward": 0.0,
+      "passed": 0,
+      "reads": 0,
+      "total": 24
+    },
+    "fixed": {
+      "mean_reward": 0.175,
+      "passed": 7,
+      "reads": 192,
+      "total": 24
+    },
+    "routed": {
+      "mean_reward": 0.6,
+      "passed": 24,
+      "reads": 192,
+      "total": 24
+    },
+    "routed_clear": {
+      "mean_reward": 0.2,
+      "passed": 8,
+      "reads": 192,
+      "total": 24
+    }
+  },
+  "train": {
+    "adaptive": {
+      "mean_reward": 0.63125,
+      "passed": 24,
+      "reads": 177,
+      "total": 24
+    },
+    "always_clear": {
+      "mean_reward": 0.0,
+      "passed": 0,
+      "reads": 0,
+      "total": 24
+    },
+    "always_stop": {
+      "mean_reward": 0.0,
+      "passed": 0,
+      "reads": 0,
+      "total": 24
+    },
+    "fixed": {
+      "mean_reward": 0.125,
+      "passed": 5,
+      "reads": 192,
+      "total": 24
+    },
+    "routed": {
+      "mean_reward": 0.6,
+      "passed": 24,
+      "reads": 192,
+      "total": 24
+    },
+    "routed_clear": {
+      "mean_reward": 0.2,
+      "passed": 8,
+      "reads": 192,
+      "total": 24
+    }
+  }
+}

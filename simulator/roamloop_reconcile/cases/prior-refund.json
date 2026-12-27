@@ -1,0 +1,16 @@
+{
+  "schema": "reconcile/v0",
+  "case": "prior-refund",
+  "fixture": {"kind":"order","payment_delay":10},
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"refund","refund_to":1700},
+    {"type":"tick"},
+    {"type":"checkpoint","name":"before"},
+    {"type":"intent","id":"req-2","version":2,"op":"cancel"},
+    {"type":"checkpoint","name":"changed"},
+    {"type":"tick","repeat":6},
+    {"type":"checkpoint","name":"window"},
+    {"type":"tick","repeat":7},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

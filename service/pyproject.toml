@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roamloop-reconcile-http"
+version = "0.2.0"
+description = "Read-only, shipment-level evidence for Shopify and ShipBob"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==2.4.1"]
+ingress = ["uvicorn==0.58.0"]
+
+[project.scripts]
+roamloop-http = "roamloop_http.__main__:main"
+
+[tool.setuptools]
+packages = ["roamloop_http"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

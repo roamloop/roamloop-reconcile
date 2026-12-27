@@ -1,0 +1,17 @@
+.venv/
+*.sqlite*
+*.db*
+__pycache__/
+*.egg-info/
+*.pyc
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.env
+.env.*
+*.env
+judge-example/
+*.jsonl
+assignment*.json

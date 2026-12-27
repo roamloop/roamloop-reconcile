@@ -1,0 +1,10 @@
+{
+  "schema": "reconcile/v0",
+  "case": "late-intent",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-2","version":2,"op":"cancel"},
+    {"type":"intent","id":"req-1","version":1,"op":"ship"},
+    {"type":"tick","repeat":7}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "shop": "fixture-green.myshopify.com",
+  "orders": [
+    {
+      "order": 501,
+      "warehouse_order": 9001,
+      "channel": 71,
+      "allocations": [
+        {"fo": 301, "fo_line": 311, "order_line": 51, "shipment": 11, "product": 401, "inventory": 411, "qty": 1},
+        {"fo": 301, "fo_line": 311, "order_line": 51, "shipment": 12, "product": 401, "inventory": 411, "qty": 2},
+        {"fo": 302, "fo_line": 312, "order_line": 52, "shipment": 12, "product": 402, "inventory": 412, "qty": 1}
+      ]
+    }
+  ]
+}

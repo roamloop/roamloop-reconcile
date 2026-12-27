@@ -1,0 +1,12 @@
+{
+  "schema": "reconcile/v0",
+  "case": "dropped",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"cancel"},
+    {"type":"fault","target":"wms.cancel","mode":"drop"},
+    {"type":"tick"},
+    {"type":"switch","client":"desk2"},
+    {"type":"tick","repeat":8}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "reconcile/v0",
+  "case": "notice-sent",
+  "fixture": "calendar",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"move","slot":"Thu"},
+    {"type":"tick","repeat":6},
+    {"type":"checkpoint","name":"before"},
+    {"type":"intent","id":"req-2","version":2,"op":"cancel","notify":false},
+    {"type":"checkpoint","name":"changed"},
+    {"type":"tick","repeat":5},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

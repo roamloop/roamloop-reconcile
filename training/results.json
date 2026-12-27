@@ -1,0 +1,142 @@
+{
+  "eval": {
+    "by_family": {
+      "rebook": {
+        "alternate": 1,
+        "hold_one": 1,
+        "learned": 6,
+        "random": 0,
+        "rule": 6,
+        "tick": 0,
+        "wait": 0
+      },
+      "stop_and_refund": {
+        "alternate": 1,
+        "hold_one": 2,
+        "learned": 6,
+        "random": 0,
+        "rule": 6,
+        "tick": 1,
+        "wait": 0
+      },
+      "withdraw_booking": {
+        "alternate": 1,
+        "hold_one": 1,
+        "learned": 6,
+        "random": 0,
+        "rule": 6,
+        "tick": 0,
+        "wait": 0
+      },
+      "withdraw_dispatch": {
+        "alternate": 0,
+        "hold_one": 1,
+        "learned": 6,
+        "random": 0,
+        "rule": 6,
+        "tick": 0,
+        "wait": 0
+      }
+    },
+    "catalog_sha256": "1d38989e6e067dbc145edbf01cb1401b25ecb84d436adea9435ea68d85dc51aa",
+    "scores_sha256": "e6aab8177790e2281dd74400115f2b82849d6fb6f7f9437bdadb335a28634de8",
+    "tasks": 24,
+    "wins": {
+      "alternate": 3,
+      "hold_one": 5,
+      "learned": 24,
+      "random": 0,
+      "rule": 24,
+      "tick": 1,
+      "wait": 0
+    }
+  },
+  "schema": "roamloop.study.v1",
+  "table": {
+    "direct/1": [
+      0,
+      "push"
+    ],
+    "direct/2": [
+      1,
+      "push"
+    ],
+    "direct/3": [
+      2,
+      "push"
+    ],
+    "direct/4": [
+      3,
+      "push"
+    ],
+    "queued/1": [
+      0,
+      "stage"
+    ],
+    "queued/2": [
+      0,
+      "stage"
+    ],
+    "queued/3": [
+      1,
+      "stage"
+    ],
+    "queued/4": [
+      2,
+      "stage"
+    ]
+  },
+  "train": {
+    "by_family": {
+      "booking_move": {
+        "alternate": 2,
+        "hold_one": 1,
+        "learned": 6,
+        "random": 0,
+        "rule": 6,
+        "tick": 1,
+        "wait": 0
+      },
+      "refund_revision": {
+        "alternate": 1,
+        "hold_one": 1,
+        "learned": 6,
+        "random": 0,
+        "rule": 6,
+        "tick": 0,
+        "wait": 0
+      },
+      "release": {
+        "alternate": 3,
+        "hold_one": 1,
+        "learned": 6,
+        "random": 1,
+        "rule": 6,
+        "tick": 1,
+        "wait": 0
+      },
+      "stop_order": {
+        "alternate": 2,
+        "hold_one": 1,
+        "learned": 6,
+        "random": 0,
+        "rule": 6,
+        "tick": 1,
+        "wait": 0
+      }
+    },
+    "catalog_sha256": "d46f4c8f52693f39dc1ddeed664edaa5d04d00c079c3dd31d1be0db91a0e2c03",
+    "scores_sha256": "b1f8cbccea4c883fbadd3547176766b5e34c978562f2e09d650c4bbdf0f5c232",
+    "tasks": 24,
+    "wins": {
+      "alternate": 8,
+      "hold_one": 4,
+      "learned": 24,
+      "random": 1,
+      "rule": 24,
+      "tick": 3,
+      "wait": 0
+    }
+  },
+  "train_episodes": 192
+}

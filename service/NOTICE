@@ -1,0 +1,5 @@
+RoamLoop Reconcile HTTP
+Copyright 2026 RoamLoop contributors
+
+This source release includes local test doubles and synthetic records.
+Provider names identify the request formats. No merchant credentials or provider data are included.

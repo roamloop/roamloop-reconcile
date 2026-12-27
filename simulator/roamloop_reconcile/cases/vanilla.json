@@ -1,0 +1,9 @@
+{
+  "schema": "reconcile/v0",
+  "case": "vanilla",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"cancel","refund_to":12900},
+    {"type":"tick","repeat":6}
+  ]
+}

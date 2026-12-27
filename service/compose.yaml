@@ -1,0 +1,57 @@
+name: roamloop-reconcile
+x-service: &service
+  image: roamloop-reconcile:0.2.0
+  build:
+    context: .
+  pull_policy: never
+  read_only: true
+  init: true
+  user: "10001:10001"
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  volumes:
+    - type: volume
+      source: ledger
+      target: /var/lib/roamloop
+    - type: bind
+      source: ${BINDINGS_PATH:?Set BINDINGS_PATH to the approved absolute file path}
+      target: /config/bindings.json
+      read_only: true
+      bind:
+        create_host_path: false
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "2"
+services:
+  receiver:
+    <<: *service
+    environment:
+      - SHOPIFY_WEBHOOK_SECRET
+    ports:
+      - "127.0.0.1:8765:8765"
+  worker:
+    <<: *service
+    depends_on:
+      receiver:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    environment:
+      - SHOPIFY_ACCESS_TOKEN
+      - SHIPBOB_TOKEN
+    command:
+      - work
+      - --bindings
+      - /config/bindings.json
+      - --db
+      - /var/lib/roamloop/inbox.sqlite
+      - --shop
+      - ${SHOP:?Set SHOP to the canonical shop domain}
+      - --channel
+      - "${CHANNEL:?Set CHANNEL to the approved numeric channel}"
+      - --live-read
+      - --loop
+volumes:
+  ledger: {}

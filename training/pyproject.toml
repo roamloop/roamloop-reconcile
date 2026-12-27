@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roamloop-training"
+version = "0.1.0"
+description = "Synthetic scheduling tasks for offline reward verification"
+requires-python = ">=3.11,<3.15"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["roamloop-reconcile==0.1.0"]
+
+[project.optional-dependencies]
+openenv = ["openenv==1.2.0"]
+verifiers = ["openenv==1.2.0", "verifiers==0.5.2"]
+
+[tool.setuptools]
+packages = ["roamloop_training", "roamloop_evidence"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py311"

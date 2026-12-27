@@ -1,0 +1,14 @@
+{
+  "schema": "reconcile/v0",
+  "case": "last-inch",
+  "fixture": "order",
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"ship"},
+    {"type":"fault","target":"wms.ship","mode":"merchant_cancel_after_read"},
+    {"type":"checkpoint","name":"before"},
+    {"type":"tick"},
+    {"type":"checkpoint","name":"write"},
+    {"type":"tick","repeat":3},
+    {"type":"checkpoint","name":"deadline"}
+  ]
+}

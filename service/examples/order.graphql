@@ -1,0 +1,13 @@
+query StoreOrder($id: ID!, $after: String, $lineAfter: String) {
+  order(id: $id) {
+    id updatedAt cancelledAt
+    fulfillmentOrders(first: 12, after: $after, displayable: false) {
+      pageInfo { hasNextPage endCursor }
+      nodes { id status updatedAt order { id } fulfillmentHolds { id }
+      lineItems(first: 25, after: $lineAfter) {
+        nodes { id lineItem { id } totalQuantity remainingQuantity }
+        pageInfo { hasNextPage endCursor }
+      } }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "reconcile/v0",
+  "case": "after-pick",
+  "fixture": {"kind":"order","wms_reply":"hold"},
+  "actions": [
+    {"type":"intent","id":"req-1","version":1,"op":"cancel","refund_to":9700},
+    {"type":"tick"},
+    {"type":"external","op":"pick"},
+    {"type":"external","op":"dispatch"},
+    {"type":"webhook","id":"d0","event_id":"e1","seq":1,"source":"shopify","state":"open","topic":"orders/updated"},
+    {"type":"tick","repeat":4}
+  ]
+}
