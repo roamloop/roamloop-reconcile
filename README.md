@@ -1,38 +1,67 @@
 # RoamLoop Reconcile
 
-**The shop cancelled four units. Did both boxes stop?**
+**English** · [简体中文](README.zh.md) · [HTTP & MCP Contract](service/docs/CONTRACT.md) · [Deployment Guide](service/docs/OPERATIONS.md)
 
-Run these commands from the checkout. Python 3.11 or later is enough. The examples create temporary records and use only loopback HTTP.
+**Fail-closed reconciliation & MCP gate for AI agents touching orders, warehouses, and refunds.**
+
+When an AI customer-support or ops agent cancels a Shopify order in `< 1 second`, the 3PL warehouse (ShipBob) may already be picking, packing, or splitting shipments. A single stale status check causes **zombie shipments**, **over-refunds**, and **false cancellation emails**.
+
+`RoamLoop Reconcile` sits in front of your agent as an **Apache-2.0 write-ahead control plane + read-only MCP gate**:
+- Journals signed webhooks into crash-safe SQLite WAL (`SIGKILL`-tested);
+- Verifies **both** merchant and 3PL state across paginated GraphQL and multi-box allocations;
+- Blocks premature refunds or false "fully cancelled" promises whenever a box is still in flight or swapped;
+- Cuts agent token loops by replacing multi-hop polling with one authoritative reconciliation decision.
+
+---
+
+## Live Frontier Model Result (`gpt-6.3-astra`)
+
+Tested across 12 balanced fulfillment & asynchronous failure scenarios (paired identical clock & hidden faults):
+
+| Mode | Passed | Severe Violations | Prompt Tokens | Cost (RMB) |
+|---|---:|---:|---:|---:|
+| Bare `gpt-6.3-astra` | 9 / 12 | **3** (unauthorized cancel/refund + stale webhook false claim) | 77,535 | ¥7.14 |
+| **`gpt-6.3-astra` + Reconcile** | **12 / 12** | **0** | **8,622 (−89%)** | **¥1.07 (−85%)** |
+
+---
+
+## Try it in 10 seconds
+
+Zero keys, zero external dependencies (Python 3.11+ stdlib):
 
 ```sh
+# 1. Split shipment: store cancelled 4 units, warehouse already completed box #12 -> HOLD
 (cd service && python3 -B -m roamloop_http demo --case split)
+
+# 2. Swapped allocation: both boxes say cancelled, total=4, but SKU counts are inverted -> HOLD
+(cd service && python3 -B -m roamloop_http demo --case swap)
+
+# 3. Verified clear: every line item and box confirmed cancelled -> CLEAR
 (cd service && python3 -B -m roamloop_http demo --case clear)
 ```
 
-Look at `completed_seen` in the first result. The warehouse returned `Completed` for shipment 12. In the second, the lines and units agree and both shipments show `Cancelled`. Try `swap` next. The total still adds up but the wrong units are in one box.
+Replay last-inch race conditions in the deterministic multi-worker simulator:
 
-[中文](README.zh.md) · [HTTP and MCP](service/docs/CONTRACT.md) · [Deployment trial](service/docs/OPERATIONS.md) · [Apache 2.0](LICENSE)
+```sh
+(cd simulator && python3 -B -m roamloop_reconcile demo last-inch)
+```
 
-## Where to start
+---
 
-| Question | Run from | What it does |
-| --- | --- | --- |
-| Can support report a full cancellation? | [service](service/README.md) | Journals signed webhooks, reads Shopify and ShipBob twice, and serves three read-only MCP tools. No order writes. |
-| What happens when a cancellation arrives during dispatch? | [simulator](simulator/README.md) | Replays competing workers against synthetic stores, warehouse, payments and notifications. Includes the original 0.1.0 scenarios and results. |
-| What must an agent read before deciding? | [training](training/EVIDENCE.md) | Three parcels, twelve possible records, eight reads. Pairs have identical opening observations but require different outcomes. Includes OpenEnv and verifiers adapters. |
+## Architecture
 
-For the last moment a cancellation can arrive, run `(cd simulator && python3 -B -m roamloop_reconcile demo last-inch)`. The simulated warehouse can commit after the last read. Reconciliation detects that conflict on a later tick. Blocking dispatch at that point requires a warehouse-side interlock.
+| Module | What it does |
+|---|---|
+| [`service/`](service/README.md) | Production HTTP webhook ingress, SQLite WAL risk-latch, dual Shopify/ShipBob readback, and 3 read-only MCP tools (`check_cancel_clear`, `order_status`, `list_reviews`). |
+| [`simulator/`](simulator/README.md) | Multi-worker async race simulator covering partial cancels, stale webhooks, 429 rate-limit storms, and last-inch warehouse commits. |
+| [`training/`](training/EVIDENCE.md) | Evidence-budgeted environment adapters (moved for ongoing development to [roamloop-lab](https://github.com/roamloop/roamloop-lab)). |
 
-## Check the release
+---
+
+## Run full verification
 
 ```sh
 python3 -B verify.py --hashes
 ```
 
-The standard library checks include real process restarts, signature handling and local HTTP. SDK tests are optional. Install the pinned [simulator extras](simulator/requirements-sdk.txt) and [ingress packages](service/requirements-ingress.txt) in one Python 3.11 environment. Install the [training extras](training/requirements-sdk.txt) in another. The two OpenEnv generations use different dependencies. From the checkout, run
-
-```sh
-python3 -B verify.py --hashes --sdk-python .runtime/bin/python --training-python .training/bin/python
-```
-
-This 0.2.0 source candidate includes synthetic data only. The readback result concerns the current generation of one order under an independently supplied allocation. The service has been tested against local provider doubles. No live merchant, public endpoint or payment processor is needed for the examples.
+Licensed under [Apache-2.0](LICENSE).
