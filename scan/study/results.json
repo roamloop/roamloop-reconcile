@@ -1,0 +1,55 @@
+{
+  "all_statuses": {
+    "#301": "later",
+    "#302": "later",
+    "#303": "before",
+    "#304": "uncertain",
+    "#305": "cancelled",
+    "#306": "uncertain",
+    "#307": "later",
+    "#308": "unmatched"
+  },
+  "cancellations": 8,
+  "cancelled_with_shipped_row": [
+    "#301",
+    "#302",
+    "#303",
+    "#304",
+    "#307"
+  ],
+  "exact_timestamp_baseline_later": [
+    "#301",
+    "#302",
+    "#307"
+  ],
+  "input": "synthetic",
+  "order_invariant_on_fixture": true,
+  "our_later": [
+    "#301",
+    "#302",
+    "#307"
+  ],
+  "paid_controls": 25,
+  "shipped_rows_only": {
+    "#301": "later",
+    "#302": "later",
+    "#303": "before",
+    "#304": "uncertain",
+    "#305": "unmatched",
+    "#306": "unmatched",
+    "#307": "later",
+    "#308": "unmatched"
+  },
+  "third_party_shipped_only": {
+    "E": [
+      "#301",
+      "#302",
+      "#303",
+      "#304",
+      "#307"
+    ],
+    "G": [
+      "#302"
+    ]
+  }
+}

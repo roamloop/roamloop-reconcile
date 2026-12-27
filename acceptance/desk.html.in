@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@@CSS_HASH@@'; script-src 'sha256-@@SCRIPT_HASH@@'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,@@ICON@@">
+<title>Two boxes · RoamLoop</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><a class="brand" href="https://github.com/roamloop/roamloop-reconcile">@@LOGO@@ RoamLoop</a>
+<div class="actions"><button id="restart"></button><button id="lang"></button></div></header>
+<main>
+<nav id="tabBar"><button id="single"></button><button id="two"></button></nav>
+<section id="changes" hidden>
+ <div class="top"><span id="changeMode"></span></div>
+ <h1 id="changeTitle" tabindex="-1"></h1>
+ <p id="changeSub"></p>
+ <div class="compareTables" id="sideBySide"></div>
+ <p id="changeNote"></p>
+ <div id="changeActions" class="actions">
+   <button id="showOrder" class="primary"></button>
+   <button id="exportDelta"></button>
+   <button id="clearPair" hidden></button>
+ </div>
+ <details id="compareMore">
+   <summary id="choosePair"></summary>
+   <p id="uploadHint"></p>
+   <div id="pairFiles">
+    <label><span id="firstLabel"></span><input id="firstFile" type="file" accept="application/json,.json"></label>
+    <label><span id="secondLabel"></span><input id="secondFile" type="file" accept="application/json,.json"></label>
+   </div>
+   <button id="comparePair"></button>
+   <p id="compareError" role="status"></p>
+ </details>
+ <details><summary id="howBuilt"></summary><p id="demoExplained"></p>
+ <pre id="compute"></pre><p id="exits"></p>
+ </details>
+</section>
+
+<section id="play">
+  <div class="top"><span id="position"></span><span id="mode"></span></div>
+  <h1 id="title"></h1><p id="sub"></p>
+  <div class="stage">
+    <article>
+      <h2 id="order"></h2>
+      <div id="route"></div>
+      <div id="store"></div>
+      <div id="warehouse"></div>
+      <p id="foot"></p>
+    </article>
+    <aside id="decision">
+      <h2 id="decide"></h2>
+      <div id="choices"></div>
+      <section id="feedback" hidden aria-live="polite">
+        <h3 id="headline" tabindex="-1"></h3>
+        <div id="answer"></div>
+        <label for="impact" id="why"></label>
+        <select id="impact"></select>
+        <button id="next" class="primary"></button>
+      </section>
+      <p id="help"></p>
+    </aside>
+  </div>
+</section>
+<section id="wrap" hidden>
+  <p id="kicker"></p>
+  <h1 id="summary" tabindex="-1"></h1>
+  <p id="totals"></p>
+  <div id="table"></div>
+  <p id="hint"></p>
+  <div class="actions"><button id="download" class="primary"></button><button id="list"></button></div>
+  <details><summary id="repeat"></summary><pre>python3 -IB acceptance/desk.py --compare handoff.json</pre><p id="post"></p></details>
+</section>
+</main>
+<footer><span id="scope"></span><a href="https://github.com/roamloop/roamloop-reconcile" id="source"></a></footer>
+<noscript>Open this local file with JavaScript or run python3 -IB acceptance/run.py from the source checkout.</noscript>
+<script>@@SCRIPT@@</script>
+</body></html>

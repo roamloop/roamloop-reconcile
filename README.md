@@ -1,67 +1,60 @@
 # RoamLoop Reconcile
 
-**English** · [简体中文](README.zh.md) · [HTTP & MCP Contract](service/docs/CONTRACT.md) · [Deployment Guide](service/docs/OPERATIONS.md)
+[中文](README.zh.md) · [Try the order check](https://roamloop.github.io/orders/?lang=en#en) · [HTTP and MCP](service/docs/CONTRACT.md) · [Deployment](service/docs/OPERATIONS.md)
 
-**Fail-closed reconciliation & MCP gate for AI agents touching orders, warehouses, and refunds.**
+**The shop cancelled four units. Did both boxes stop?** The shop and warehouse can agree on the total and disagree on what went into each box.
 
-When an AI customer-support or ops agent cancels a Shopify order in `< 1 second`, the 3PL warehouse (ShipBob) may already be picking, packing, or splitting shipments. A single stale status check causes **zombie shipments**, **over-refunds**, and **false cancellation emails**.
-
-`RoamLoop Reconcile` sits in front of your agent as an **Apache-2.0 write-ahead control plane + read-only MCP gate**:
-- Journals signed webhooks into crash-safe SQLite WAL (`SIGKILL`-tested);
-- Verifies **both** merchant and 3PL state across paginated GraphQL and multi-box allocations;
-- Blocks premature refunds or false "fully cancelled" promises whenever a box is still in flight or swapped;
-- Cuts agent token loops by replacing multi-hop polling with one authoritative reconciliation decision.
-
----
-
-## Live Frontier Model Result (`gpt-6.3-astra`)
-
-Tested across 12 balanced fulfillment & asynchronous failure scenarios (paired identical clock & hidden faults):
-
-| Mode | Passed | Severe Violations | Prompt Tokens | Cost (RMB) |
-|---|---:|---:|---:|---:|
-| Bare `gpt-6.3-astra` | 9 / 12 | **3** (unauthorized cancel/refund + stale webhook false claim) | 77,535 | ¥7.14 |
-| **`gpt-6.3-astra` + Reconcile** | **12 / 12** | **0** | **8,622 (−89%)** | **¥1.07 (−85%)** |
-
----
-
-## Try it in 10 seconds
-
-Zero keys, zero external dependencies (Python 3.11+ stdlib):
+From the repository root with Python 3.11 or newer, run the local HTTP example. It uses synthetic orders and loopback servers. No accounts or keys.
 
 ```sh
-# 1. Split shipment: store cancelled 4 units, warehouse already completed box #12 -> HOLD
-(cd service && python3 -B -m roamloop_http demo --case split)
-
-# 2. Swapped allocation: both boxes say cancelled, total=4, but SKU counts are inverted -> HOLD
 (cd service && python3 -B -m roamloop_http demo --case swap)
-
-# 3. Verified clear: every line item and box confirmed cancelled -> CLEAR
-(cd service && python3 -B -m roamloop_http demo --case clear)
 ```
 
-Replay last-inch race conditions in the deterministic multi-worker simulator:
+The same total passes a count check. Look at `shipments[].items` to see what changed. Run `split` to see a warehouse completion and `clear` for a positive control.
+
+[Try eight cancellation decisions](https://roamloop.github.io/release-test/index.html#en) or open [the offline file](acceptance/index.html). The six-item exercise uses a separate split from the four-item HTTP demo. For a first independent review, skip the walkthrough and [record decisions without seeing the key](acceptance/README.md#collect-decisions-before-revealing-results).
+
+### Compare releases even when the score stays flat
+
+[Both scored 7/8](https://roamloop.github.io/release-test/index.html?view=versions#en). The revised synthetic rule fixes one timestamp check and overlooks a second parcel marked Completed. Run `python3 -IB acceptance/release.py --demo` to inspect `new_clear_conflicts`. Exit 1 is intentional. [Compare your own two passes](acceptance/README.md#compare-releases).
+
+## Pick one question
+
+| If you need to know… | Start here |
+|---|---|
+| Was a ship date recorded after cancellation? | Download [one offline HTML file](scan/index.html). Open it locally. Select two approved exports, or start with six synthetic examples. [Field mapping and CLI](scan/README.md). |
+| Would our support workflow tell the customer the right thing? | [Eight handoff cases](acceptance/README.md). Record your decisions before comparing. Your workflow can read the same cases as JSON. |
+| Can an agent read current evidence? | [Webhook and worker](service/README.md) journal receipts in SQLite, compare two Shopify and ShipBob reads, and expose three [read-only MCP tools](service/docs/OPERATIONS.md). |
+| Where can reconciliation still fail? | In `(cd simulator && python3 -B -m roamloop_reconcile demo last-inch)` all three strategies miss a change after the last read. The warehouse needs to check at dispatch to prevent that race. |
+| What should an agent ask for next? | [Three parcels, eight reads](training/EVIDENCE.md) and [RoamLoop Lab](https://github.com/roamloop/roamloop-lab). |
+
+### Test your current process
+
+Prepare a fresh folder outside the repository. Share only the generated synthetic cards and worksheet with your reviewer.
 
 ```sh
-(cd simulator && python3 -B -m roamloop_reconcile demo last-inch)
+python3 -IB acceptance/run.py --prepare ../handoff-round
 ```
 
----
+Follow the [record and compare steps](acceptance/README.md). A disagreement is a prompt to inspect the evidence. A warehouse that cancels first can trigger a conservative review. Use a fresh case if your reviewer already knows the answers.
 
-## Architecture
+### What the service knows
 
-| Module | What it does |
-|---|---|
-| [`service/`](service/README.md) | Production HTTP webhook ingress, SQLite WAL risk-latch, dual Shopify/ShipBob readback, and 3 read-only MCP tools (`check_cancel_clear`, `order_status`, `list_reviews`). |
-| [`simulator/`](simulator/README.md) | Multi-worker async race simulator covering partial cancels, stale webhooks, 429 rate-limit storms, and last-inch warehouse commits. |
-| [`training/`](training/EVIDENCE.md) | Evidence-budgeted environment adapters (moved for ongoing development to [roamloop-lab](https://github.com/roamloop/roamloop-lab)). |
+The HTTP service compares one store and channel against an independently maintained unit map. It observes full cancellation within that scope. A successful receipt means the check was queued. A past result can expire. A one-time CSV screen cannot grant live clearance.
 
----
+The service performs **no order writes, refunds or customer notifications**. A caller must act on its response. A warehouse can change after the last read. See [Shopify cancellation requests](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/app-fulfillment) and [ShipBob shipment states](https://developer.shipbob.com/2026-07/status-reference). The bundled replay exercises mock endpoints. It provides no estimate of a merchant's incident rate or savings.
 
-## Run full verification
+## Is an extra check worthwhile?
+
+In [eight synthetic cancellations](scan/study/README.md), a spreadsheet-style comparison found the same three later dates. Test your incumbent process before adding another tool. [Freeze and compare decisions](scan/PILOT.md) without uploading either export. The [local Agent Skill](skills/parcel-review/SKILL.md) documents the read-only workflow.
+
+## Offline verification
 
 ```sh
 python3 -B verify.py --hashes
+python3 -IB acceptance/test.py
+python3 -IB scan/build.py --check
+node --test scan/*.test.mjs
 ```
 
-Licensed under [Apache-2.0](LICENSE).
+The last command needs Node.js 22+. Python's optional SDK integrations require [separate environments](README.zh.md). [Contribute a synthetic case](CONTRIBUTING.md) · [Apache-2.0](LICENSE).

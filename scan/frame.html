@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src @@SCRIPTS@@; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,@@ICON@@">
+<title>After cancellation · RoamLoop</title>
+<style>
+:root{--paper:#f7f7f2;--ink:#152e2a;--pine:#075b4e;--muted:#50645e;--line:#d1d9d1;--gold:#d46b27;--soft:#e6efe9;--card:#fffefb}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,"PingFang SC",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1148px;margin:auto;padding:0 38px}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:23px;border-bottom:1px solid var(--line);gap:14px}
+.brand{font-weight:710;letter-spacing:-.04em;font-size:23px;display:flex;align-items:center;gap:.38em}
+.brand svg{width:36px;height:32px}
+nav,aside,.row,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:flex-end}
+h1,h2,p,ul{margin:0}
+h1{max-width:950px;font-size:clamp(32px,4vw,54px);letter-spacing:-.048em;line-height:1.12;font-weight:660;text-wrap:balance;margin:30px 0 14px}
+:lang(zh-CN) h1{line-height:1.24;letter-spacing:-.035em}
+h2{font-size:24px;line-height:1.3;letter-spacing:-.024em;font-weight:640}
+p{max-width:75ch}
+small,.note,footer,.eyebrow{font-size:15px;color:var(--muted)}
+.lead{font-size:18px;color:var(--muted)}
+button,.button,select,summary,input{font:inherit}
+button,select,summary,.button{cursor:pointer;color:inherit}
+button,select,.button{font-size:16px;font-weight:560;background:var(--card);padding:9px 15px;border-radius:8px;border:1px solid #b9c9c1;min-height:44px;max-width:100%;line-height:1.35}
+button:hover,.button:hover{background:#f1f6f2;border-color:#699489}
+.primary{background:var(--pine);color:white;border-color:var(--pine)}
+.primary:hover{background:#064a40}
+button:disabled{cursor:default;opacity:.45}
+.link{font-size:15px;background:none;padding:6px;border-color:transparent;color:var(--pine)}
+:focus-visible{outline:3px solid #b6601c;outline-offset:3px}
+.tabs{margin:25px 0 20px;gap:5px}
+.tabs button{background:none;border-color:transparent;font-size:17px}
+.tabs [aria-pressed=true]{border-color:var(--pine);background:var(--pine);color:#fff}
+#panel{margin-top:10px}
+form{border-block:1px solid var(--line);padding:20px 0;margin-bottom:18px}
+label{font-weight:620;display:block}
+input[type=file]{display:block;width:100%;font-size:16px;font-weight:450;margin:10px 0}
+input::file-selector-button{border:1px solid #adbbb4;background:#fffefb;padding:10px;font:inherit;border-radius:6px;color:var(--pine);cursor:pointer;margin-right:12px}
+input[type=checkbox]{accent-color:var(--pine);min-width:20px;height:20px;margin-top:4px}
+.opt{display:flex;align-items:flex-start;gap:10px;font-size:16px;font-weight:490;margin:13px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}
+.two>*{min-width:0}
+.field{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+code{font-family:ui-monospace,monospace;font-size:.93em;overflow-wrap:anywhere}
+details{color:var(--muted);margin:14px 0;font-size:16px}
+details p{margin-top:10px}
+summary{color:var(--pine);font-weight:610}
+output{display:block}
+#message:not(:empty){padding:13px 16px;border-left:4px solid var(--gold);background:#fff0db;margin-bottom:16px}
+#status{font-weight:590;color:var(--pine);margin-bottom:10px;font-size:16px}
+#strip{padding-bottom:19px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+#filter{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+#filter button{font-weight:510;padding:7px 12px;font-size:15px}
+#filter b{font-size:17px;margin-left:8px}
+#filter [aria-pressed=true]{border:1px solid var(--pine);box-shadow:inset 0 0 0 1px var(--pine);background:var(--soft)}
+#work{display:grid;grid-template-columns:minmax(185px,26%) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+#queue{border-right:1px solid var(--line);background:#f1f3ed;padding:13px;display:flex;flex-direction:column;gap:8px}
+#queue select{width:100%}
+#queue .row{gap:6px;justify-content:space-between}
+#queue button:not(.link){font-size:20px;flex-grow:1;min-width:44px}
+#queue>p{padding:3px 3px 9px;font-size:15px}
+#panel{min-width:0}
+#detail{padding:22px 26px;overflow-wrap:anywhere}
+#detail p{font-size:16px}
+#trace{display:grid;gap:0;margin:14px 0 0}
+.trace{display:grid;grid-template-columns:minmax(118px,28%) minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #e2e7df}
+.trace span{font-size:15px}
+.trace strong{display:block;color:var(--pine);font-size:17px}
+.trace.hot strong{color:#a7440f}
+#resolution{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:16px}
+#resolution label{font-size:16px}
+#resolution select{flex-grow:1;min-width:0;max-width:100%}
+#stats{background:var(--soft);border-radius:10px;padding:15px 18px;margin-top:15px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+#statlines{font-size:16px}
+footer{margin-top:23px;padding-bottom:50px}
+ul{padding-inline-start:22px}
+li{margin:6px 0}
+#form-help{padding-top:8px}
+#find{font-size:16px;width:100%;padding:9px;border:1px solid var(--line);border-radius:6px}
+@media(max-width:730px){
+  main,header,footer{padding-inline:18px}header{padding-block:12px}nav{gap:2px}
+  .brand{font-size:21px}.brand svg{width:30px}nav .eyebrow{display:none}
+  h1{margin-top:21px}.lead{font-size:17px}.tabs{margin:18px 0 15px;gap:4px}.tabs button{padding-inline:11px}
+  #work,.two{grid-template-columns:1fr}#queue{border-right:none;border-bottom:1px solid var(--line);gap:9px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px}
+  #queue>p{grid-column:1/-1;padding:0}#queue .row{flex-wrap:nowrap}#queue button{padding-inline:9px}
+  #find{grid-column:1/-1}#detail{padding:16px}#detail h2{font-size:21px}
+  .trace{grid-template-columns:1fr;gap:3px}.trace strong{display:inline}.trace span{margin-right:8px}
+  .two{gap:16px}#filter{gap:6px}#filter button{padding-inline:9px}#filter b{margin-left:5px}
+  #strip{gap:7px}#resolution{display:block}#resolution select{width:100%;margin-top:7px}.link{padding:4px}
+}
+@media(max-width:370px){.tabs button{font-size:16px}#queue{grid-template-columns:1fr}#detail{padding:13px}.brand{font-size:19px}}
+</style>
+<header>
+  <div class="brand">@@LOGO@@ RoamLoop</div>
+  <nav><span class="eyebrow" data-t="task"></span><button id="lang" class="link"></button></nav>
+</header>
+<main>
+<h1 data-t="title"></h1>
+<p class="lead" data-t="lead"></p>
+<div class="tabs">
+  <button id="sample" data-t="sample" aria-pressed="true"></button>
+  <button id="your" data-t="your" aria-pressed="false"></button>
+  <button class="link" id="clear" data-t="clear" hidden></button>
+</div>
+<form id="files" hidden>
+  <p data-t="local"></p>
+  <div class="two">
+    <div><label for="shop">Shopify · <span data-t="orders"></span></label>
+    <input required id="shop" type="file" accept=".csv,text/csv"><p class="note"><code>Name / Id, Cancelled at</code></p></div>
+    <div><label for="warehouse">ShipBob · <span data-t="shipments"></span></label>
+    <input required id="warehouse" type="file" accept=".csv,text/csv"><p class="note"><code>Store Order ID, Shipment ID, Order Status, Ship Date</code></p></div>
+  </div>
+  <details><summary data-t="prep"></summary><div id="form-help"></div></details>
+  <div class="field"><label for="join" data-t="jlabel"></label>
+  <select id="join" required><option value="" data-t="choose"></option>
+    <option value="name" data-t="name"></option><option value="id" data-t="id"></option>
+    <option value="digits" data-t="digits"></option></select></div>
+  <label class="opt"><input id="mdy" type="checkbox"><span data-t="mdy"></span></label>
+  <label class="opt"><input id="one" required type="checkbox"><span data-t="one"></span></label>
+  <button class="primary" id="run" type="submit" data-t="run"></button>
+</form>
+<output id="message" aria-live="polite"></output>
+<section id="panel" hidden>
+  <div id="status" aria-live="polite"></div>
+  <div id="filter" role="group"></div>
+  <div id="work">
+    <aside id="queue">
+      <p id="pos"></p>
+      <input id="find" type="search" autocomplete="off" spellcheck="false" hidden>
+      <select id="pick"></select>
+      <div class="row"><button id="prev">←</button><button id="next">→</button></div>
+      <button class="link" id="reveal" hidden></button>
+    </aside>
+    <section id="detail">
+      <h2 id="why"></h2><p id="action" class="note"></p>
+      <div id="trace"></div>
+      <div id="resolution"><label for="verdict" data-t="verdict"></label>
+        <select id="verdict">
+          <option value="unreviewed" data-t="unreviewed"></option>
+          <option value="additional" data-t="additional"></option>
+          <option value="known" data-t="known"></option>
+          <option value="benign" data-t="benign"></option>
+          <option value="undecided" data-t="undecided"></option>
+        </select>
+      </div>
+    </section>
+  </div>
+  <div id="stats">
+    <div id="statlines"></div><button id="save" data-t="save"></button>
+  </div>
+  <details><summary data-t="baseline"></summary>
+    <div id="strip"></div><p data-t="caveat"></p>
+  </details>
+</section>
+<noscript>This local tool needs JavaScript.</noscript>
+</main>
+<footer>
+  <p data-t="foot"></p>
+</footer>
+@@JS@@
+</html>
