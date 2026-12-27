@@ -153,3 +153,79 @@ class Checkpoints(Box):
         item["last_update_at"] = "2026-07-02T15:13:00Z"
         self.send("fresh")
         self.assertTrue(self.verdict()["cancel_clear"])
+
+
+class WarehouseSpellings(Box):
+    """2026-07 order enums and parcel enums have different domains."""
+
+    def second_receipt(self):
+        self.f.warehouse = snapshots("clear")[1]
+        for p in self.f.warehouse["shipments"]:
+            p["last_update_at"] = "2026-07-02T15:15:00Z"
+        self.assertEqual(self.send("new")[0], 200)
+        return self.verdict()
+
+    def assert_order_only(self):
+        self.send()
+        self.assertFalse(self.verdict()["cancel_clear"])
+        after = self.second_receipt()
+        self.assertFalse(after["cancel_clear"])
+        self.assertIn("warehouse_fulfillment_seen", after["reasons"])
+        self.assertNotIn("completion_seen", after["reasons"])
+
+    def test_fulfilled_null(self):
+        self.f.warehouse.update(status="Fulfilled", shipments=None)
+        self.assert_order_only()
+
+    def test_partial_missing(self):
+        self.f.warehouse["status"] = "PartiallyFulfilled"
+        del self.f.warehouse["shipments"]
+        self.assert_order_only()
+
+    def test_spaced_partial_null(self):
+        self.f.warehouse.update(status="Partially Fulfilled", shipments=None)
+        self.assert_order_only()
+
+    def test_order_disagrees_with_parcels(self):
+        self.f.warehouse["status"] = "Fulfilled"
+        self.assert_order_only()
+
+    def test_inline_partial(self):
+        self.f.warehouse["status"] = "PartiallyFulfilled"
+        self.f.warehouse["shipments"][0]["status"] = "Completed"
+        self.send()
+        reasons = self.verdict()["reasons"]
+        self.assertIn("warehouse_fulfillment_seen", reasons)
+        self.assertIn("completion_seen", reasons)
+        self.assertNotIn("unknown_order_state", reasons)
+
+    def test_hold_alias(self):
+        self.f.warehouse["shipments"][0]["status"] = "OnHold"
+        self.send()
+        self.assertIn("warehouse_hold_remaining", self.verdict()["reasons"])
+        self.assertTrue(self.second_receipt()["cancel_clear"])
+
+    def test_wrong_channel_never_binds(self):
+        self.f.warehouse.update(status="Fulfilled", shipments=None)
+        self.f.warehouse["channel"]["id"] += 1
+        self.send()
+        self.assertIn("wrong_channel", self.verdict()["reasons"])
+        self.assertTrue(self.second_receipt()["cancel_clear"])
+
+    def test_parcel_domain_not_expanded(self):
+        self.f.warehouse["shipments"][0]["status"] = "Fulfilled"
+        self.send()
+        self.assertIn("unknown_shipment_state", self.verdict()["reasons"])
+
+    def test_unrecognized_order_still_requires_review(self):
+        self.f.warehouse["status"] = "ImportReview"
+        self.send()
+        result = self.verdict()
+        self.assertFalse(result["cancel_clear"])
+        self.assertIn("unknown_order_state", result["reasons"])
+
+    def test_incomplete_without_positive_evidence_can_recover(self):
+        self.f.warehouse["shipments"] = None
+        self.send()
+        self.assertFalse(self.verdict()["cancel_clear"])
+        self.assertTrue(self.second_receipt()["cancel_clear"])

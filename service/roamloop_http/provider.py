@@ -22,6 +22,8 @@ from .contracts import (
     shop_label,
     STORE_STATES,
     WH_STATES,
+    WH_FULFILLED_ORDERS,
+    shipment_status,
 )
 
 # No mutation and no interpolation. Fetch minimal identifiers, state, clocks and unit counts.
@@ -283,7 +285,7 @@ def read_warehouse(data, link):
     need(number(obj(data.get("channel")).get("id")) == link.channel, "wrong_channel")
     status = data.get("status")
     need(
-        isinstance(status, str) and status in WH_STATES | {"Partially Fulfilled"},
+        isinstance(status, str) and status in (WH_STATES | WH_FULFILLED_ORDERS),
         "unknown_order_state",
     )
     parcels = {}
@@ -291,7 +293,7 @@ def read_warehouse(data, link):
         sid = number(obj(entry).get("id"))
         need(sid not in parcels, "duplicate_shipment")
         need(number(entry.get("order_id")) == link.warehouse_order, "foreign_shipment")
-        state = entry.get("status")
+        state = shipment_status(entry.get("status"))
         need(isinstance(state, str) and state in WH_STATES, "unknown_shipment_state")
         time = instant(entry.get("last_update_at"))
         items = {}

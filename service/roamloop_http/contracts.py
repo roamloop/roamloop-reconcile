@@ -13,9 +13,15 @@ MAX_ID = 2**63 - 1
 TOPICS = frozenset(["orders/updated", "orders/cancelled"])
 SHOP_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.myshopify\.com")
 WH_STATES = frozenset(["Processing", "Cancelled", "Completed", "On Hold", "Exception"])
+WH_FULFILLED_ORDERS = frozenset(["Completed", "Partially Fulfilled", "PartiallyFulfilled", "Fulfilled"])
 STORE_STATES = frozenset(
     ["OPEN", "ON_HOLD", "CANCELLED", "IN_PROGRESS", "INCOMPLETE", "CLOSED", "SCHEDULED"]
 )
+
+
+def shipment_status(value):
+    # The order endpoint uses OnHold. The status guide uses On Hold.
+    return "On Hold" if value == "OnHold" else value
 
 
 class Fault(Exception):

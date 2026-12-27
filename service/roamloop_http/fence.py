@@ -8,7 +8,9 @@ from __future__ import annotations
 from collections import Counter
 import hashlib
 
-from .contracts import Fault, array, encode, instant, number, obj, un_gid
+from .contracts import (
+    Fault, WH_FULFILLED_ORDERS, array, encode, instant, number, obj, shipment_status, un_gid,
+)
 
 
 def digest_at(at, value):
@@ -105,8 +107,16 @@ class ReadFence:
             or number(obj(data.get("channel")).get("id")) != self.link.channel
         ):
             return
-        if data.get("status") in ("Completed", "Partially Fulfilled"):
+        status = data.get("status")
+        if (
+            isinstance(status, str)
+            and status in WH_FULFILLED_ORDERS
+            and not self.memory.get("fulfilled_order_seen")
+        ):
+            # An order can say Fulfilled even when the optional parcel array is null.
+            # Record this independently. Never infer a particular completed parcel.
             self.memory["fulfilled_order_seen"] = True
+            self.persist()
         completed = set(self.memory.get("completed", []))
         for entry in array(data.get("shipments")):
             try:
@@ -119,7 +129,9 @@ class ReadFence:
                 if entry.get("status") == "Completed":
                     completed.add(sid)
                 self.advance(
-                    f"parcel:{sid}", instant(entry.get("last_update_at")), entry.get("status")
+                    f"parcel:{sid}",
+                    instant(entry.get("last_update_at")),
+                    shipment_status(entry.get("status")),
                 )
             except Fault:
                 continue
